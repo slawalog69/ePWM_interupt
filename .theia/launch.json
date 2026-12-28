@@ -1,0 +1,16 @@
+{
+  // Use IntelliSense to learn about possible attributes.
+  // Hover to view descriptions of existing attributes.
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Example_2806xEPwmTimerInt",
+      "type": "ccs-debug",
+      "request": "launch",
+      "projectInfo": {
+        "name": "Example_2806xEPwmTimerInt",
+        "resourceId": "/Example_2806xEPwmTimerInt"
+      }
+    }
+  ]
+}
