@@ -1,16 +1,27 @@
 {
-  // Use IntelliSense to learn about possible attributes.
-  // Hover to view descriptions of existing attributes.
-  "version": "0.2.0",
-  "configurations": [
-    {
-      "name": "Example_2806xEPwmTimerInt",
-      "type": "ccs-debug",
-      "request": "launch",
-      "projectInfo": {
-        "name": "Example_2806xEPwmTimerInt",
-        "resourceId": "/Example_2806xEPwmTimerInt"
-      }
-    }
-  ]
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Example_2806xEPwmTimerInt",
+            "type": "ccs-debug",
+            "request": "launch",
+            "projectInfo": {
+                "name": "Example_2806xEPwmTimerInt",
+                "resourceId": "/Example_2806xEPwmTimerInt"
+            },
+            "connections": [
+                {
+                    "name": "Texas Instruments XDS100v2 USB Debug Probe",
+                    "cores": [
+                        {
+                            "name": "C28xx",
+                            "debuggerSettings": {
+                                "data": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\" ?>\n<PropertyValues/>\n"
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
 }

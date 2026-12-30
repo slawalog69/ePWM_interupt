@@ -30,37 +30,7 @@
 //
 //###########################################################################
 // $TI Release:  $
-// $Release Date:  $
-// $Copyright:
-// Copyright (C) 2009-2026 Texas Instruments Incorporated - http://www.ti.com/
-//
-// Redistribution and use in source and binary forms, with or without 
-// modification, are permitted provided that the following conditions 
-// are met:
-// 
-//   Redistributions of source code must retain the above copyright 
-//   notice, this list of conditions and the following disclaimer.
-// 
-//   Redistributions in binary form must reproduce the above copyright
-//   notice, this list of conditions and the following disclaimer in the 
-//   documentation and/or other materials provided with the   
-//   distribution.
-// 
-//   Neither the name of Texas Instruments Incorporated nor the names of
-//   its contributors may be used to endorse or promote products derived
-//   from this software without specific prior written permission.
-// 
-// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 
-// "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT 
-// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT 
-// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, 
-// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT 
-// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT 
-// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE 
-// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+// $Release Date:  $ 
 // $
 //###########################################################################
 
@@ -106,7 +76,8 @@ Uint32  EPwm1TimerIntCount;
 Uint32  EPwm2TimerIntCount;
 Uint32  EPwm3TimerIntCount;
 Uint32  EPwm4TimerIntCount;
-
+extern void DBG_Gpio_setup(void);
+extern void blink_dbg();
 //
 // Main
 //
@@ -201,6 +172,7 @@ void main(void)
     PieCtrlRegs.PIEIER3.bit.INTx3 = PWM3_INT_ENABLE;
     PieCtrlRegs.PIEIER3.bit.INTx4 = PWM4_INT_ENABLE;
 
+     DBG_Gpio_setup();
     //
     // Enable global Interrupts and higher priority real-time debug events
     //
@@ -264,7 +236,7 @@ InitEPwmTimer()
     EPwm2Regs.ETPS.bit.INTPRD = ET_2ND;            // Generate INT on 2nd event
 
     EPwm3Regs.TBPRD = PWM3_TIMER_TBPRD;
-    EPwm3Regs.TBCTL.bit.CTRMODE = TB_COUNT_UP;     // Count up
+    EPwm3Regs.TBCTL.bit.CTRMODE = TB_COUNT_UPDOWN;// TB_COUNT_UP;     // Count up
     EPwm3Regs.ETSEL.bit.INTSEL = ET_CTR_ZERO;      // Enable INT on Zero event
     EPwm3Regs.ETSEL.bit.INTEN = PWM3_INT_ENABLE;   // Enable INT
     EPwm3Regs.ETPS.bit.INTPRD = ET_3RD;            // Generate INT on 3rd event
@@ -287,6 +259,7 @@ __interrupt void
 epwm1_timer_isr(void)
 {
     EPwm1TimerIntCount++;
+
 
     //
     // Clear INT flag for this timer
@@ -326,6 +299,7 @@ epwm3_timer_isr(void)
 {
     EPwm3TimerIntCount++;
 
+    blink_dbg();
     //
     // Clear INT flag for this timer
     //
